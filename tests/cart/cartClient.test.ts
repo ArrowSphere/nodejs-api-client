@@ -21,6 +21,8 @@ import {
   CART_REMOVE_ITEMS_URL_INTERCEPTOR,
   CART_UPDATE_ITEM_REQUEST,
   CART_UPDATE_ITEM_RESPONSE,
+  CART_UPDATE_BUNDLE_ITEM_REQUEST,
+  CART_UPDATE_BUNDLE_ITEM_RESPONSE,
   CART_UPDATE_ITEM_URL_INTERCEPTOR,
   CART_LIST_ITEMS_WITH_ACTIONS_RESPONSE,
   CHANGE_CUSTOMER_REQUEST,
@@ -96,6 +98,27 @@ describe('CartClient', function () {
 
       expect(response).to.be.instanceof(GetResult);
       expect(response.toJSON()).to.be.deep.equal(CART_UPDATE_ITEM_RESPONSE);
+    });
+
+    it('sends the snapshot of the base offers to update a bundle', async function () {
+      nock(CART_MOCK_URL)
+        .patch(
+          CART_UPDATE_ITEM_URL_INTERCEPTOR,
+          CART_UPDATE_BUNDLE_ITEM_REQUEST,
+        )
+        .reply(constants.HTTP_STATUS_OK, CART_UPDATE_BUNDLE_ITEM_RESPONSE);
+
+      const response: GetResult<Item> = await client.updateItem(
+        CART_ITEM_ID,
+        CART_UPDATE_BUNDLE_ITEM_REQUEST,
+      );
+
+      expect(response.toJSON()).to.be.deep.equal(
+        CART_UPDATE_BUNDLE_ITEM_RESPONSE,
+      );
+      expect(
+        response.data.basePriceBands?.map((baseOffer) => baseOffer.quantity),
+      ).to.be.deep.equal([4, 4]);
     });
   });
 
