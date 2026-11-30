@@ -490,6 +490,10 @@ describe('OrdersClient', () => {
       expect(result.data).to.be.instanceof(DataListOrderComments);
       expect(result.data.comments).to.have.length(2);
       expect(result.data.comments[0]).to.be.instanceof(CommentOrder);
+      expect(result.data.comments[0].createdByFirstName).to.equal('John');
+      expect(result.data.comments[0].createdByLastName).to.equal('Doe');
+      expect(result.data.comments[1].createdByFirstName).to.be.null;
+      expect(result.data.comments[1].createdByLastName).to.be.null;
       expect(result.data.comments[1].value).to.equal('Second comment');
       expect(result.toJSON()).to.eql(PAYLOAD_LIST_ORDER_COMMENTS);
     });
