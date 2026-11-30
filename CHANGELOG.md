@@ -3,6 +3,10 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.433.0] - 2026.11.30
+### Added
+- [Orders] Add `createdByFirstName` and `createdByLastName` to `CommentOrder`
+
 ## [3.432.0] - 2026.11.27
 ### Added
 - [Licenses] Add `pricingRules` (tier, type, rateType, value) to `LicenseGetResult`
