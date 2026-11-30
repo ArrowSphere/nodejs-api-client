@@ -28,11 +28,15 @@ export const PAYLOAD_LIST_ORDER_COMMENTS: GetData<DataListOrderCommentsType> = {
     {
       [CommentOrderFields.COLUMN_CREATED_AT]: '2026-08-26T09:48:55Z',
       [CommentOrderFields.COLUMN_CREATED_BY]: 'arrowuser',
+      [CommentOrderFields.COLUMN_CREATED_BY_FIRST_NAME]: 'John',
+      [CommentOrderFields.COLUMN_CREATED_BY_LAST_NAME]: 'Doe',
       [CommentOrderFields.COLUMN_VALUE]: 'First comment',
     },
     {
       [CommentOrderFields.COLUMN_CREATED_AT]: '2026-08-27T10:00:00Z',
       [CommentOrderFields.COLUMN_CREATED_BY]: 'otheruser',
+      [CommentOrderFields.COLUMN_CREATED_BY_FIRST_NAME]: null,
+      [CommentOrderFields.COLUMN_CREATED_BY_LAST_NAME]: null,
       [CommentOrderFields.COLUMN_VALUE]: 'Second comment',
     },
   ],
