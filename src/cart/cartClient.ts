@@ -68,6 +68,24 @@ export type ItemUpdateRequestType = {
   [ItemRequestFields.ADDITIONAL_DATA]?: ItemAdditionalDataRequestType[];
 };
 
+/**
+ * One base offer of a bundle in an update snapshot, identified by the item id of its cart line
+ */
+export type ItemBundleBasePriceBandUpdateRequestType = {
+  [ItemRequestFields.ITEM_ID]: string;
+  [ItemRequestFields.PRICE_BAND_ARROWSPHERE_SKU]: string;
+  [ItemRequestFields.QUANTITY]: number;
+  [ItemRequestFields.ADDITIONAL_DATA]?: ItemAdditionalDataRequestType[];
+};
+
+/**
+ * Full snapshot of the base offers of a bundle, sent to update the bundle parent line.
+ * It must contain each base offer of the bundle exactly once.
+ */
+export type ItemBundleUpdateRequestType = {
+  [ItemRequestFields.BASE_PRICE_BANDS]: ItemBundleBasePriceBandUpdateRequestType[];
+};
+
 export class CartClient extends AbstractRestfulClient {
   protected basePath = '/cart';
   public async addItem(
@@ -110,9 +128,13 @@ export class CartClient extends AbstractRestfulClient {
     );
   }
 
+  /**
+   * Update a cart item.
+   * For a bundle, use the item id of the bundle parent line and send the full snapshot of its base offers.
+   */
   public async updateItem(
     itemId: string,
-    postData: ItemUpdateRequestType,
+    postData: ItemUpdateRequestType | ItemBundleUpdateRequestType,
     parameters: Parameters = {},
   ): Promise<GetResult<Item>> {
     this.path = `/${itemId}`;
