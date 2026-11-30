@@ -3,6 +3,10 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.437.0] - 2026.12.11
+### Added
+- [cart] Add `ItemBundleUpdateRequestType` and `ItemBundleBasePriceBandUpdateRequestType`: `updateItem` on a bundle parent line accepts the full snapshot of its base offers (`basePriceBands` identified by `itemId`)
+
 ## [3.436.0] - 2026.12.09
 ### Added
 - [Subscriptions] Add `adminNote`, `salesRefCode`, `pricingPlanReference`, `uplift`, `displayCustomerPrices`, `dateDemand`, `dateModification`, `providerAgreementHistories`, `userIdDemand`, `partnerTags`, `errorMsg`, `rate`, `rateType` and `plansCount` to `SubscriptionType` and `SubscriptionSchema`
