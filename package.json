@@ -38,8 +38,8 @@
     "@types/node": "18.19.9",
     "@types/sinon": "9.0.10",
     "@types/sinon-chai": "3.2.5",
-    "@typescript-eslint/eslint-plugin": "8.62.0",
-    "@typescript-eslint/parser": "8.62.0",
+    "@typescript-eslint/eslint-plugin": "8.74.0",
+    "@typescript-eslint/parser": "8.74.0",
     "chai": "4.3.0",
     "chai-as-promised": "7.1.1",
     "eslint": "8.57.1",
@@ -47,7 +47,7 @@
     "eslint-plugin-prettier": "3.3.1",
     "eslint-plugin-tsdoc": "0.5.2",
     "husky": "^9.1.7",
-    "joi": "17.13.4",
+    "joi": "17.13.9",
     "lint-staged": "16.4.0",
     "mocha": "11.7.6",
     "mocha-suppress-logs": "0.6.0",
@@ -61,7 +61,13 @@
   },
   "resolutions": {
     "mocha/diff": "^8.0.3",
-    "mocha/serialize-javascript": "^7.0.5"
+    "mocha/serialize-javascript": "^7.0.5",
+    "mocha/glob": "^14.0.6",
+    "mocha/minimatch": "^11.0.8",
+    "nyc/glob": "^14.0.6",
+    "nyc/test-exclude/glob": "^14.0.6",
+    "nyc/test-exclude/minimatch": "^11.0.8",
+    "eslint-plugin-tsdoc/**/minimatch": "^11.0.8"
   },
   "husky": {
     "hooks": {
@@ -82,11 +88,11 @@
     "test": "tests"
   },
   "dependencies": {
-    "axios": "1.18.1",
-    "graphql": "16.8.1",
-    "graphql-request": "7.3.5",
-    "json-to-graphql-query": "2.3.0",
-    "type-fest": "2.19.0",
-    "validatorjs": "3.22.1"
+    "axios": "^1.21.1",
+    "graphql": "^16.8.1",
+    "graphql-request": "^7.3.5",
+    "json-to-graphql-query": "^2.3.0",
+    "type-fest": "^2.19.0",
+    "validatorjs": "^3.22.1"
   }
 }
