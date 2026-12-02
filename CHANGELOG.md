@@ -3,6 +3,13 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.432.1] - 2026.12.02
+### Security
+- Upgrade `axios` to 1.21.1 and `joi` to 17.13.9, and update transitive dev dependencies, to fix the known vulnerabilities reported by `yarn audit`
+
+### Changed
+- Declare runtime dependencies with caret ranges so that projects using the client get their patch and minor updates
+
 ## [3.432.0] - 2026.11.27
 ### Added
 - [Licenses] Add `pricingRules` (tier, type, rateType, value) to `LicenseGetResult`
