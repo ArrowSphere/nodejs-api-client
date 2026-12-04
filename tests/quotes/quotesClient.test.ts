@@ -443,6 +443,7 @@ describe('QuotesClient', () => {
             arrowSpherePriceBandSku:
               'MSCSP_CFQ7TTC0LDPB-0001_FR_EUR_1_720_8640',
             quantity: 2,
+            growthMarginId: 'GM-123',
             prices: {
               customer: {
                 rate: {
@@ -480,10 +481,6 @@ describe('QuotesClient', () => {
         },
       };
 
-      nock(QUOTES_MOCK_URL)
-        .post(`/quotes/${quoteReference}/publish`)
-        .reply(200, PAYLOAD_RESPONSE);
-
       const payload: PublishQuoteRequestType = {
         customer: {
           reference: 'XSP123456',
@@ -508,6 +505,10 @@ describe('QuotesClient', () => {
         endDate: '2021-01-31 10:00:00',
         name: 'The quote name',
       };
+
+      nock(QUOTES_MOCK_URL)
+        .post(`/quotes/${quoteReference}/publish`, payload)
+        .reply(200, PAYLOAD_RESPONSE);
 
       const result = await quoteClient.publishQuote(quoteReference, payload);
 

@@ -58,6 +58,7 @@ export type QuoteItemTypeRequest = {
   coterminosityDate?: string;
   prices?: QuotePricesType;
   promotionId?: string;
+  growthMarginId?: string;
 };
 
 export type PublishQuoteRequestType = {

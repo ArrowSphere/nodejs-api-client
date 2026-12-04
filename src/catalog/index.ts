@@ -8,5 +8,6 @@ export * from './entities/program';
 export * from './entities/programs';
 export * from './entities/checkEligibilityItem';
 export * from './entities/checkEligibilityItems';
+export * from './entities/eligibleSkus';
 export * from './types/catalogGraphQLQueries';
 export * from './types/catalogGraphQLSchemas';
