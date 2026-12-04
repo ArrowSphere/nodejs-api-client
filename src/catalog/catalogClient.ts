@@ -4,6 +4,7 @@ import { Program } from './entities/program';
 import { Programs } from './entities/programs';
 import { CheckEligibilityItems } from './entities/checkEligibilityItems';
 import { CheckEligibilityPayload } from './types/checkEligibility';
+import { EligibleSkus } from './entities/eligibleSkus';
 
 export class CatalogClient extends AbstractRestfulClient {
   /**
@@ -43,5 +44,13 @@ export class CatalogClient extends AbstractRestfulClient {
       CheckEligibilityItems,
       await this.post(payload, parameters),
     );
+  }
+
+  public async getEligibleSkus(
+    parameters: Parameters = {},
+  ): Promise<GetResult<EligibleSkus>> {
+    this.path = '/eligible-skus';
+
+    return new GetResult(EligibleSkus, await this.get(parameters));
   }
 }

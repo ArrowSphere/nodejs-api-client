@@ -10,6 +10,7 @@ import {
   CHECK_ELIGIBILITY_PAYLOAD,
   CHECK_ELIGIBILITY_RESPONSE,
 } from './mocks/checkEligibility.mocks';
+import { GET_ELIGIBLE_SKUS_RESPONSE } from './mocks/eligibleSkus.mocks';
 
 export const CATALOG_MOCK_URL = 'https://catalog.localhost';
 export const CATALOG_MOCK_PATH = '/catalog';
@@ -66,6 +67,22 @@ describe('CatalogClient', function () {
 
       expect(response).to.be.instanceof(GetResult);
       expect(response.toJSON()).to.be.deep.equal(CHECK_ELIGIBILITY_RESPONSE);
+    });
+  });
+
+  describe('get eligible skus', function () {
+    it('call the get method', async function () {
+      nock(CATALOG_MOCK_URL)
+        .get(`${CATALOG_MOCK_PATH}/eligible-skus`)
+        .reply(constants.HTTP_STATUS_OK, GET_ELIGIBLE_SKUS_RESPONSE);
+
+      const response = await client.getEligibleSkus();
+
+      expect(response).to.be.instanceof(GetResult);
+      expect(response.data.list).to.be.deep.equal(
+        GET_ELIGIBLE_SKUS_RESPONSE.data,
+      );
+      expect(response.toJSON()).to.be.deep.equal(GET_ELIGIBLE_SKUS_RESPONSE);
     });
   });
 });
