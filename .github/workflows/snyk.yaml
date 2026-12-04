@@ -1,0 +1,74 @@
+# Runs Snyk on pull requests, including the ones opened from forks.
+#
+# `pull_request_target` gives access to SNYK_TOKEN, which GitHub does not expose
+# to `pull_request` runs coming from forks. Because this job has secrets, it must
+# NEVER execute code from the pull request: it only checks out package.json and
+# yarn.lock, and Snyk reads the lockfile without installing anything.
+# Do not add `yarn install`, `npm`, `make` or any script from the PR here, and do
+# not interpolate PR-controlled values (title, branch name...) into `run:` steps.
+#
+# We are on the Snyk free plan (limited number of tests per month), so Snyk only
+# runs when dependencies or yarn.lock actually changed, and a new push on the same
+# PR cancels the run still in progress.
+name: Snyk Scan
+
+on:
+  pull_request_target:
+    paths:
+      - 'package.json'
+      - 'yarn.lock'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: snyk-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  snyk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the manifest files from the base branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+          sparse-checkout: |
+            package.json
+            yarn.lock
+          sparse-checkout-cone-mode: false
+
+      - name: Checkout the manifest files from the PR head
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          persist-credentials: false
+          sparse-checkout: |
+            package.json
+            yarn.lock
+          sparse-checkout-cone-mode: false
+
+      - name: Check if dependencies, devDependencies or yarn.lock changed
+        id: deps_changed
+        run: |
+          jq -S '{dependencies, devDependencies}' base/package.json > deps.base.json
+          jq -S '{dependencies, devDependencies}' head/package.json > deps.head.json
+          if cmp -s deps.base.json deps.head.json && cmp -s base/yarn.lock head/yarn.lock; then
+            echo "Dependencies unchanged, skipping Snyk."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run Snyk to check for vulnerabilities
+        if: steps.deps_changed.outputs.changed == 'true'
+        uses: snyk/actions/node@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          command: test
+          args: --file=head/yarn.lock

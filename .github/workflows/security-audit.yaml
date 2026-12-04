@@ -155,11 +155,3 @@ jobs:
       - name: Check registry provenance
         if: steps.deps_changed.outputs.changed == 'true'
         run: make check-registry
-
-      - name: Run Snyk to check for vulnerabilities
-        if: steps.deps_changed.outputs.changed == 'true'
-        uses: snyk/actions/node@master
-        env:
-         SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        with:
-         command: test
