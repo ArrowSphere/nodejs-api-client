@@ -3,6 +3,12 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.435.0] - 2026.12.08
+### Added
+- [Campaign] Add the campaign landing page: `campaignLandingPage` on `CampaignV2` and in `CampaignInputType`, and the `CAMPAIGN_LANDING_PAGE` value to `CampaignCategoryList`
+- [Campaign] Add the landing page widget types (`CampaignLandingPageType`, a list of widgets): hero, media, cards, rich text, contact form and FAQ, identified by `LandingPageWidgetCategoryEnum`, with `LandingPageComponentAlignementEnum`
+- [Campaign] Add `CampaignElementPositionEnum` (`LEFT` / `RIGHT`), as `buttonIconPosition` on `CampaignButton` and `position` on `CampaignMedia`
+
 ## [3.434.0] - 2026.12.04
 ### Added
 - [Catalog] Add `getEligibleSkus` to list the offer vendor SKUs eligible to the Microsoft growth margin (`GET /catalog/eligible-skus`)

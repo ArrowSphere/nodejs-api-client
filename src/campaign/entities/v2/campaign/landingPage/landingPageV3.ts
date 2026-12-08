@@ -12,8 +12,8 @@ export type LandingPageWidgetType =
   | LandingPageFAQComponentType;
 
 export type LandingPageHeroComponentType = {
-  category: LandingPageWidgetCategory.HERO;
-  alignement: LandingPageComponentAlignement;
+  category: LandingPageWidgetCategoryEnum.HERO;
+  alignement: LandingPageComponentAlignementEnum;
   background: CampaignBackground;
   button1?: CampaignButton;
   button1Activated: boolean;
@@ -28,7 +28,7 @@ export type LandingPageHeroComponentType = {
 };
 
 export type LandingPageMediaComponentType = {
-  category: LandingPageWidgetCategory.MEDIA;
+  category: LandingPageWidgetCategoryEnum.MEDIA;
   button1?: CampaignButton;
   button1Activated: boolean;
   button2?: CampaignButton;
@@ -42,8 +42,8 @@ export type LandingPageMediaComponentType = {
 };
 
 export type LandingPageCardsComponentType = {
-  category: LandingPageWidgetCategory.CARDS;
-  alignement: LandingPageComponentAlignement;
+  category: LandingPageWidgetCategoryEnum.CARDS;
+  alignement: LandingPageComponentAlignementEnum;
   cards: LandingPageCardType[];
   description?: string;
   subtitle?: string;
@@ -62,8 +62,8 @@ export type LandingPageCardType = {
 };
 
 export type LandingPageRichTextComponentType = {
-  category: LandingPageWidgetCategory.RICH_TEXT;
-  alignement: LandingPageComponentAlignement;
+  category: LandingPageWidgetCategoryEnum.RICH_TEXT;
+  alignement: LandingPageComponentAlignementEnum;
   background: CampaignBackground;
   button1?: CampaignButton;
   button1Activated: boolean;
@@ -76,8 +76,8 @@ export type LandingPageRichTextComponentType = {
 };
 
 export type LandingPageContactFormComponentType = {
-  category: LandingPageWidgetCategory.CONTACT_FORM;
-  alignement: LandingPageComponentAlignement;
+  category: LandingPageWidgetCategoryEnum.CONTACT_FORM;
+  alignement: LandingPageComponentAlignementEnum;
   button?: CampaignButton;
   description: string;
   email: string;
@@ -90,8 +90,8 @@ export type LandingPageContactFormComponentType = {
 };
 
 export type LandingPageFAQComponentType = {
-  category: LandingPageWidgetCategory.FAQ;
-  alignement: LandingPageComponentAlignement;
+  category: LandingPageWidgetCategoryEnum.FAQ;
+  alignement: LandingPageComponentAlignementEnum;
   description: string;
   questionColor?: string;
   questions: LandingPageFAQQuestionType[];
@@ -105,12 +105,12 @@ export type LandingPageFAQQuestionType = {
   question: string;
 };
 
-export enum LandingPageComponentAlignement {
+export enum LandingPageComponentAlignementEnum {
   CENTER = 'center',
   LEFT = 'left',
 }
 
-export enum LandingPageWidgetCategory {
+export enum LandingPageWidgetCategoryEnum {
   HERO = 'hero',
   MEDIA = 'media',
   CARDS = 'cards',

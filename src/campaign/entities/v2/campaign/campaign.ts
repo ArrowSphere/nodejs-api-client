@@ -48,7 +48,7 @@ export type CampaignBackground = {
 export type CampaignButton = {
   buttonClass: BootstrapVariants;
   buttonIcon?: string;
-  buttonIconPosition?: CampaignElementPosition;
+  buttonIconPosition?: CampaignElementPositionEnum;
   linkUrl: string;
   text: string;
 };
@@ -57,7 +57,7 @@ export type CampaignMedia = {
   height?: number;
   imageUuid?: string;
   linkUrl?: string;
-  position?: CampaignElementPosition;
+  position?: CampaignElementPositionEnum;
   type: CampaignMediaType;
   width?: number;
 };
@@ -77,7 +77,7 @@ export enum CampaignTextColor {
   DARK = 'DARK',
 }
 
-export enum CampaignElementPosition {
+export enum CampaignElementPositionEnum {
   LEFT = 'LEFT',
   RIGHT = 'RIGHT',
 }

@@ -8,7 +8,7 @@ import {
   CampaignAssets,
   CampaignV2,
   CampaignAssetsUpload,
-  CampaignElementPosition,
+  CampaignElementPositionEnum,
 } from '../../src';
 import {
   GET_ACTIVE_CAMPAIGN_OUTPUT,
@@ -28,7 +28,7 @@ import {
   GET_ACTIVE_CAMPAIGN_OUTPUT_WITHOUT_LANDING_PAGE,
   GET_CAMPAIGN_AGGREGATIONS_OUTPUT,
 } from './mocks/campaign.mocks';
-import { LandingPageWidgetCategory } from '../../src/campaign/entities/v2/campaign/landingPage/landingPageV3';
+import { LandingPageWidgetCategoryEnum } from '../../src/campaign/entities/v2/campaign/landingPage/landingPageV3';
 import {
   GET_CAMPAIGN_ASSETS_FORM_OUTPUT,
   GET_CAMPAIGN_ASSETS_OUTPUT,
@@ -332,16 +332,16 @@ describe('CampaignClient', () => {
       );
       const widgets = response.data.campaignLandingPage ?? [];
       expect(widgets.map((widget) => widget.category)).to.deep.equal([
-        LandingPageWidgetCategory.HERO,
-        LandingPageWidgetCategory.FAQ,
+        LandingPageWidgetCategoryEnum.HERO,
+        LandingPageWidgetCategoryEnum.FAQ,
       ]);
 
       const hero = widgets[0];
       expect(
-        hero.category === LandingPageWidgetCategory.HERO
+        hero.category === LandingPageWidgetCategoryEnum.HERO
           ? hero.button1?.buttonIconPosition
           : undefined,
-      ).to.equal(CampaignElementPosition.RIGHT);
+      ).to.equal(CampaignElementPositionEnum.RIGHT);
     });
   });
 
