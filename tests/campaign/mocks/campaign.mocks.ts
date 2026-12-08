@@ -18,12 +18,12 @@ import {
   BannerV2Fields,
   BootstrapVariants,
   CampaignBackgroundType,
-  CampaignElementPosition,
+  CampaignElementPositionEnum,
   CampaignMediaType,
 } from '../../../src';
 import {
-  LandingPageComponentAlignement,
-  LandingPageWidgetCategory,
+  LandingPageComponentAlignementEnum,
+  LandingPageWidgetCategoryEnum,
 } from '../../../src/campaign/entities/v2/campaign/landingPage/landingPageV3';
 import { LandingPageHeaderV2Fields } from '../../../src/campaign/entities/v2/campaign/landingPage/landingPageHeader';
 import { LandingPageFooterFeatureItemFields } from '../../../src/campaign/entities/v2/campaign/landingPage/landingPageFooter/landingPageFooterFeatureItem';
@@ -1048,8 +1048,8 @@ export const GET_DETAILS_CAMPAIGN_V2_LANDING_PAGE_OUTPUT: GetData<CampaignV2Type
     [CampaignV2Fields.COLUMN_UPDATED_AT]: '2026-11-03T18:00:00Z',
     [CampaignV2Fields.COLUMN_CAMPAIGN_LANDING_PAGE]: [
       {
-        category: LandingPageWidgetCategory.HERO,
-        alignement: LandingPageComponentAlignement.CENTER,
+        category: LandingPageWidgetCategoryEnum.HERO,
+        alignement: LandingPageComponentAlignementEnum.CENTER,
         background: {
           type: CampaignBackgroundType.COLOR,
           color1: '#FFFFFF',
@@ -1058,7 +1058,7 @@ export const GET_DETAILS_CAMPAIGN_V2_LANDING_PAGE_OUTPUT: GetData<CampaignV2Type
         button1: {
           buttonClass: BootstrapVariants.PRIMARY,
           buttonIcon: 'fas fa-arrow-right',
-          buttonIconPosition: CampaignElementPosition.RIGHT,
+          buttonIconPosition: CampaignElementPositionEnum.RIGHT,
           linkUrl: 'https://www.arrow.com',
           text: 'Discover',
         },
@@ -1075,8 +1075,8 @@ export const GET_DETAILS_CAMPAIGN_V2_LANDING_PAGE_OUTPUT: GetData<CampaignV2Type
         title: 'Landing page title',
       },
       {
-        category: LandingPageWidgetCategory.FAQ,
-        alignement: LandingPageComponentAlignement.LEFT,
+        category: LandingPageWidgetCategoryEnum.FAQ,
+        alignement: LandingPageComponentAlignementEnum.LEFT,
         description: 'Everything you need to know',
         questions: [{ answer: 'Yes', question: 'Is it free?' }],
         subtitleActivated: false,
