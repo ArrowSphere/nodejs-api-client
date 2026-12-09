@@ -74,6 +74,12 @@ import { CustomFieldValueType } from './entities/customFieldValue';
 import { CustomFieldKeyType } from './entities/customFieldKey';
 import { GraphqlApiTaxType } from './entities/tax';
 import { GraphqlApiUnitType } from './entities/unit';
+import { GraphqlApiProviderAgreementHistoryType } from './entities/providerAgreementHistory';
+import {
+  CertificationContactType,
+  CertificationType,
+  CertificationTypeType,
+} from './entities/program';
 
 export type PartnertagSchema = Schema<PartnertagType, boolean>;
 
@@ -302,9 +308,29 @@ export type SubscriptionExtraFieldSchema = Schema<
   boolean
 >;
 
+export type CertificationTypeSchema = Schema<CertificationTypeType, boolean>;
+
+export type CertificationContactSchema = Schema<
+  CertificationContactType,
+  boolean
+>;
+
+type MissingFieldsOfCertificationSchema = {
+  certificationType?: CertificationTypeSchema;
+  certificationContacts?: CertificationContactSchema;
+};
+
+export type CertificationSchema = Schema<CertificationType, boolean>;
+
+export type CertificationMissingFieldsSchema = Merge<
+  Schema<CertificationSchema, boolean>,
+  MissingFieldsOfCertificationSchema
+>;
+
 export type MissingFieldsOfProgramSchema = {
   levels?: ProgramLevelSchema;
   subscriptionExtraFields?: SubscriptionExtraFieldSchema;
+  certifications?: CertificationMissingFieldsSchema;
 };
 export type GraphqlApiProgramSchema = Merge<
   Schema<GraphqlApiProgramType, boolean>,
@@ -324,7 +350,23 @@ export type GraphqlApiContributorRoleSchema = Schema<
 export type ReportStatusSchema = Schema<GraphqlApiReportStatusType, boolean>;
 export type SpecialPriceRateSchema = Schema<SpecialPriceRateType, boolean>;
 export type SubscribedProgramSchema = Schema<SubscribedProgramType, boolean>;
-export type SubscriptionSchema = Schema<SubscriptionType, boolean>;
+
+type MissingFieldsOfSubscriptionSchema = {
+  providerAgreementHistories?: GraphqlApiProviderAgreementHistorySchema;
+  userIdDemand?: UserSchema;
+  partnerTags?: PartnertagSchema;
+};
+
+export type SubscriptionSchema = Merge<
+  Schema<SubscriptionType, boolean>,
+  MissingFieldsOfSubscriptionSchema
+>;
+
+export type GraphqlApiProviderAgreementHistorySchema = Schema<
+  GraphqlApiProviderAgreementHistoryType,
+  boolean
+>;
+
 export type UserHistorySchema = Schema<UserHistoryType, boolean>;
 export type WorkgroupSchema = Schema<WorkgroupType, boolean>;
 export type SupportLevelSchema = Schema<GraphqlApiSupportLevel, boolean>;

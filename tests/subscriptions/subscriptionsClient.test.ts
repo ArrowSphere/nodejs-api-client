@@ -43,6 +43,20 @@ export const MOCK_SUBSCRIPTION_DATA: SubscriptionData = {
   [SubscriptionFields.COLUMN_UNVALIDATED]: false,
   [SubscriptionFields.COLUMN_VERSION]: 1,
   [SubscriptionFields.COLUMN_NUMBER]: 2,
+  [SubscriptionFields.COLUMN_ADMIN_NOTE]: 'adminNote',
+  [SubscriptionFields.COLUMN_SALES_REF_CODE]: 'salesRefCode',
+  [SubscriptionFields.COLUMN_PRICING_PLAN_REFERENCE]: 'pricingPlanReference',
+  [SubscriptionFields.COLUMN_UPLIFT]: 10,
+  [SubscriptionFields.COLUMN_DISPLAY_CUSTOMER_PRICES]: true,
+  [SubscriptionFields.COLUMN_DATE_DEMAND]: 'dateDemand',
+  [SubscriptionFields.COLUMN_DATE_MODIFICATION]: 'dateModification',
+  [SubscriptionFields.COLUMN_PROVIDER_AGREEMENT_HISTORIES]: [],
+  [SubscriptionFields.COLUMN_USER_ID_DEMAND]: {},
+  [SubscriptionFields.COLUMN_PARTNER_TAGS]: [],
+  [SubscriptionFields.COLUMN_ERROR_MSG]: 'errorMsg',
+  [SubscriptionFields.COLUMN_RATE]: 5,
+  [SubscriptionFields.COLUMN_RATE_TYPE]: 'rateType',
+  [SubscriptionFields.COLUMN_PLANS_COUNT]: 1,
 };
 
 /**

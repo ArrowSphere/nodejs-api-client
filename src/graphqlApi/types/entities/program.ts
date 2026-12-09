@@ -1,4 +1,5 @@
 import { PartnerType } from './company';
+import { ContactsType } from './contact';
 import { GraphqlApiDisclaimerType } from './disclaimer';
 import { SubscriptionType } from './subscription';
 import { VendorsType } from './vendor';
@@ -21,6 +22,7 @@ export type GraphqlApiProgramType = {
   url?: string;
   vendor?: VendorsType;
   vendorReference?: string;
+  certifications?: CertificationType[];
 };
 
 export type GraphqlApiProgramTypeType = {
@@ -96,4 +98,29 @@ export type SubscribedProgramType = {
   workgroupCode?: string;
   programType?: string;
   levelInternalName?: string;
+};
+
+export type CertificationType = {
+  id?: number;
+  name?: string;
+  description?: string;
+  certificationTypeId?: number;
+  certificationType?: CertificationTypeType;
+  url?: string;
+  footprint?: string;
+  program?: GraphqlApiProgramType;
+  certificationContacts?: CertificationContactType[];
+};
+
+export type CertificationTypeType = {
+  id?: number;
+  name?: string;
+};
+
+export type CertificationContactType = {
+  id?: number;
+  certification?: CertificationType;
+  contact?: ContactsType;
+  datePassedCert?: string;
+  subscription?: SubscriptionType;
 };
