@@ -3,6 +3,12 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.436.0] - 2026.12.09
+### Added
+- [Subscriptions] Add `adminNote`, `salesRefCode`, `pricingPlanReference`, `uplift`, `displayCustomerPrices`, `dateDemand`, `dateModification`, `providerAgreementHistories`, `userIdDemand`, `partnerTags`, `errorMsg`, `rate`, `rateType` and `plansCount` to `SubscriptionType` and `SubscriptionSchema`
+- [Certifications] Add `CertificationType`, `CertificationTypeType` and `CertificationContactType` with their schemas, and `certifications` on `GraphqlApiProgramType`
+- [Subscriptions] Add the same optional fields to the `Subscription` entity
+
 ## [3.435.0] - 2026.12.08
 ### Added
 - [Campaign] Add the campaign landing page: `campaignLandingPage` on `CampaignV2` and in `CampaignInputType`, and the `CAMPAIGN_LANDING_PAGE` value to `CampaignCategoryList`
