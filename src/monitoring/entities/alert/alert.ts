@@ -12,6 +12,11 @@ export enum AlertFormatEnum {
   XLSX = 'xlsx',
 }
 
+export enum AlertStatusEnum {
+  ACTIVE = 'active',
+  PAUSED = 'paused',
+}
+
 export enum AlertFields {
   COLUMN_ID = 'id',
   COLUMN_CATEGORY_ID = 'categoryId',
@@ -19,6 +24,7 @@ export enum AlertFields {
   COLUMN_FREQUENCY = 'frequency',
   COLUMN_RECIPIENT = 'recipient',
   COLUMN_FORMAT = 'format',
+  COLUMN_STATUS = 'status',
   COLUMN_FILTERS = 'filters',
 }
 
@@ -29,6 +35,7 @@ export type AlertType = {
   [AlertFields.COLUMN_FREQUENCY]: AlertFrequencyEnum;
   [AlertFields.COLUMN_RECIPIENT]: string;
   [AlertFields.COLUMN_FORMAT]: AlertFormatEnum;
+  [AlertFields.COLUMN_STATUS]: AlertStatusEnum;
   [AlertFields.COLUMN_FILTERS]: AlertFiltersType;
 };
 
@@ -39,6 +46,7 @@ export class Alert extends AbstractEntity<AlertType> {
   readonly #frequency: AlertFrequencyEnum;
   readonly #recipient: string;
   readonly #format: AlertFormatEnum;
+  readonly #status: AlertStatusEnum;
   readonly #filters: AlertFilters;
 
   public constructor(data: AlertType) {
@@ -50,6 +58,7 @@ export class Alert extends AbstractEntity<AlertType> {
     this.#frequency = data.frequency;
     this.#recipient = data.recipient;
     this.#format = data.format;
+    this.#status = data.status;
     this.#filters = new AlertFilters(
       data[AlertFields.COLUMN_FILTERS] as AlertFiltersType,
     );
@@ -79,6 +88,10 @@ export class Alert extends AbstractEntity<AlertType> {
     return this.#format;
   }
 
+  public get status(): AlertStatusEnum {
+    return this.#status;
+  }
+
   public get filters(): AlertFilters {
     return this.#filters;
   }
@@ -91,6 +104,7 @@ export class Alert extends AbstractEntity<AlertType> {
       [AlertFields.COLUMN_FREQUENCY]: this.frequency,
       [AlertFields.COLUMN_RECIPIENT]: this.recipient,
       [AlertFields.COLUMN_FORMAT]: this.format,
+      [AlertFields.COLUMN_STATUS]: this.status,
       [AlertFields.COLUMN_FILTERS]: this.filters.toJSON(),
     };
   }

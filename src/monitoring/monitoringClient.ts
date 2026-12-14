@@ -88,4 +88,16 @@ export class MonitoringClient extends AbstractRestfulClient {
 
     return this.delete();
   }
+
+  public async pauseAlert(alertId: number): Promise<GetResult<Alert>> {
+    this.path = this.ALERT_PATH + `/${alertId}/pause`;
+
+    return new GetResult(Alert, await this.post());
+  }
+
+  public async resumeAlert(alertId: number): Promise<GetResult<Alert>> {
+    this.path = this.ALERT_PATH + `/${alertId}/resume`;
+
+    return new GetResult(Alert, await this.post());
+  }
 }

@@ -1,6 +1,8 @@
 import {
   Alert,
+  AlertFields,
   AlertList,
+  AlertStatusEnum,
   CreateAlert,
   GetResult,
   PublicApiClient,
@@ -14,6 +16,8 @@ import {
   CREATE_ALERT_RESPONSE,
   GET_ALERT_RESPONSE,
   LIST_ALERTS_RESPONSE,
+  PAUSE_ALERT_RESPONSE,
+  RESUME_ALERT_RESPONSE,
   UPDATE_ALERT_PAYLOAD,
   UPDATE_ALERT_RESPONSE,
 } from './mocks/alert.mocks';
@@ -104,6 +108,47 @@ describe('MonitoringClient', () => {
         .reply(constants.HTTP_STATUS_NO_CONTENT);
 
       await client.deleteAlert(ALERT_ID);
+    });
+  });
+
+  describe('listAlerts', (): void => {
+    it('lists alerts filtered on a status', async (): Promise<void> => {
+      nock(MONITORING_MOCK_URL)
+        .get('/monitoring/alerts')
+        .query({ [AlertFields.COLUMN_STATUS]: AlertStatusEnum.PAUSED })
+        .reply(constants.HTTP_STATUS_OK, LIST_ALERTS_RESPONSE);
+
+      const response: GetResult<AlertList> = await client.listAlerts({
+        [AlertFields.COLUMN_STATUS]: AlertStatusEnum.PAUSED,
+      });
+
+      expect(response.toJSON()).to.deep.equal(LIST_ALERTS_RESPONSE);
+    });
+  });
+
+  describe('pauseAlert', (): void => {
+    it('pauses an alert', async (): Promise<void> => {
+      nock(MONITORING_MOCK_URL)
+        .post(`/monitoring/alerts/${ALERT_ID}/pause`)
+        .reply(constants.HTTP_STATUS_OK, PAUSE_ALERT_RESPONSE);
+
+      const response: GetResult<Alert> = await client.pauseAlert(ALERT_ID);
+
+      expect(response.toJSON()).to.deep.equal(PAUSE_ALERT_RESPONSE);
+      expect(response.data.status).to.equal(AlertStatusEnum.PAUSED);
+    });
+  });
+
+  describe('resumeAlert', (): void => {
+    it('resumes an alert', async (): Promise<void> => {
+      nock(MONITORING_MOCK_URL)
+        .post(`/monitoring/alerts/${ALERT_ID}/resume`)
+        .reply(constants.HTTP_STATUS_OK, RESUME_ALERT_RESPONSE);
+
+      const response: GetResult<Alert> = await client.resumeAlert(ALERT_ID);
+
+      expect(response.toJSON()).to.deep.equal(RESUME_ALERT_RESPONSE);
+      expect(response.data.status).to.equal(AlertStatusEnum.ACTIVE);
     });
   });
 });
