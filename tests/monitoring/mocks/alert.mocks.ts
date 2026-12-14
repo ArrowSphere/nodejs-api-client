@@ -4,6 +4,7 @@ import {
   AlertFormatEnum,
   AlertFrequencyEnum,
   AlertListType,
+  AlertStatusEnum,
   AlertType,
   CreateAlertPayload,
   CreateAlertType,
@@ -27,6 +28,7 @@ export const ALERT_MOCK: AlertType = {
   [AlertFields.COLUMN_FREQUENCY]: AlertFrequencyEnum.WEEKLY,
   [AlertFields.COLUMN_RECIPIENT]: 'renewal@company.com',
   [AlertFields.COLUMN_FORMAT]: AlertFormatEnum.CSV,
+  [AlertFields.COLUMN_STATUS]: AlertStatusEnum.ACTIVE,
   [AlertFields.COLUMN_FILTERS]: {
     [AlertFiltersFields.COLUMN_RENEWAL]: {
       [RenewalFiltersFields.COLUMN_END_CUSTOMERS]: ['XSP123456', 'XSP123459'],
@@ -87,4 +89,20 @@ export const CREATE_ALERT_RESPONSE: GetData<CreateAlertType> = {
 export const UPDATE_ALERT_RESPONSE: GetData<AlertType> = {
   [GetResultFields.COLUMN_STATUS]: constants.HTTP_STATUS_OK,
   [GetResultFields.COLUMN_DATA]: ALERT_MOCK,
+};
+
+export const PAUSE_ALERT_RESPONSE: GetData<AlertType> = {
+  [GetResultFields.COLUMN_STATUS]: constants.HTTP_STATUS_OK,
+  [GetResultFields.COLUMN_DATA]: {
+    ...ALERT_MOCK,
+    [AlertFields.COLUMN_STATUS]: AlertStatusEnum.PAUSED,
+  },
+};
+
+export const RESUME_ALERT_RESPONSE: GetData<AlertType> = {
+  [GetResultFields.COLUMN_STATUS]: constants.HTTP_STATUS_OK,
+  [GetResultFields.COLUMN_DATA]: {
+    ...ALERT_MOCK,
+    [AlertFields.COLUMN_STATUS]: AlertStatusEnum.ACTIVE,
+  },
 };
