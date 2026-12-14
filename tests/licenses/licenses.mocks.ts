@@ -53,6 +53,7 @@ export const PAYLOAD_SCHEMA_LICENSE: GetData<GetLicenseResultData> = {
       [LicenseGetFields.COLUMN_ATTRIBUTES]: {},
       [LicenseGetFields.COLUMN_CUSTOM_FIELDS]: [
         {
+          isActive: true,
           label: 'Custom license label',
           value: 'Custom license value',
         },
