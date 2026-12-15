@@ -1042,7 +1042,7 @@ export const GET_DETAILS_CAMPAIGN_V2_LANDING_PAGE_OUTPUT: GetData<CampaignV2Type
   data: {
     [CampaignV2Fields.COLUMN_REFERENCE]: 'c925ec6e-e029-4146-8400-2867c7761743',
     [CampaignV2Fields.COLUMN_NAME]: 'Campaign landing page',
-    [CampaignV2Fields.COLUMN_CATEGORY]: 'CAMPAIGN_LANDING_PAGE',
+    [CampaignV2Fields.COLUMN_CATEGORY]: 'CAMPAIGNLANDINGPAGE',
     [CampaignV2Fields.COLUMN_IS_ACTIVATED]: false,
     [CampaignV2Fields.COLUMN_CREATED_AT]: '2026-11-03T16:00:00Z',
     [CampaignV2Fields.COLUMN_UPDATED_AT]: '2026-11-03T18:00:00Z',
