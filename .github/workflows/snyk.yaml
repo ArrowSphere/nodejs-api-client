@@ -51,6 +51,10 @@ jobs:
             package.json
             yarn.lock
           sparse-checkout-cone-mode: false
+          # actions/checkout refuses fork PR code in pull_request_target by default.
+          # Safe here: only package.json and yarn.lock are fetched, and they are only
+          # read as data (jq, cmp, Snyk), never installed or executed.
+          allow-unsafe-pr-checkout: true
 
       - name: Check if dependencies, devDependencies or yarn.lock changed
         id: deps_changed
