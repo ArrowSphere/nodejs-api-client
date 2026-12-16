@@ -97,6 +97,7 @@ import { PostLicenseAttachmentResult } from './entities/attachment/PostLicenseAt
 import { DynamicAttributesMappingResult } from './entities/license/dynamicMappingResult';
 import { GetLateRenewableLicensesResult } from './entities/lateRenewalLicense/getLateRenewableLicensesResult';
 import { ExecuteLateRenewPayload } from './entities/lateRenewalLicense/executeLateRenewPayload';
+import { CreateReconciliationJobPayload } from './types/reconciliation';
 import {
   CompanyDataKeywords,
   CompanyFiltersParameters,
@@ -646,6 +647,11 @@ export class LicensesClient extends AbstractRestfulClient {
    * The path to rewrite the license rate history
    */
   private REWRITE_RATE_HISTORY_PATH = '/rewrite-rate-history';
+
+  /**
+   * The path to create a reconciliation job
+   */
+  private RECONCILIATION_PATH = '/reconciliation';
 
   /**
    * The path of license all available skus
@@ -1266,6 +1272,19 @@ export class LicensesClient extends AbstractRestfulClient {
     parameters: Parameters = {},
   ): Promise<void> {
     this.path = `/${licenseReference}${this.REWRITE_RATE_HISTORY_PATH}`;
+
+    await this.post(payload, parameters);
+  }
+
+  /**
+   * Creates a reconciliation job for the given unknown licenses.
+   * The job is processed asynchronously, the API answers 201 without body.
+   */
+  public async createReconciliationJob(
+    payload: CreateReconciliationJobPayload,
+    parameters: Parameters = {},
+  ): Promise<void> {
+    this.path = this.RECONCILIATION_PATH;
 
     await this.post(payload, parameters);
   }
