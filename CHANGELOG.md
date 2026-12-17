@@ -3,6 +3,10 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.439.0] - 2026.12.16
+### Added
+- [Licenses] Add `createReconciliationJob` to `LicensesClient`, to create a license reconciliation job (`POST /licenses/reconciliation`), with the `CreateReconciliationJobPayload` type
+
 ## [3.438.1] - 2026.12.15
 ### Fixed
 - [Campaigns] LandingPage category is now `CAMPAIGNLANDINGPAGE` 

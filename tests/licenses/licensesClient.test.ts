@@ -8,6 +8,7 @@ import nock, { RequestBodyMatcher } from 'nock';
 
 // Sources
 import {
+  CreateReconciliationJobPayload,
   ActionFlagsFindResultFields,
   ActiveSeatsFindResultFields,
   ArrowsphereFindResultFields,
@@ -1800,6 +1801,44 @@ describe('LicensesClient', () => {
 
       client.setPerPage(0);
       await client.rewriteRateHistory(licenseReference, payload);
+
+      expect(nock.isDone()).to.be.true;
+    });
+  });
+
+  describe('createReconciliationJob', () => {
+    it('posts the licenses to reconcile', async () => {
+      const payload: CreateReconciliationJobPayload = {
+        licenses: [
+          {
+            endCustomerRef: 'XSP1234',
+            priceBandArrowsphereSku: 'ZZZ111',
+            quantity: 12,
+            vendorReferenceId: 'abcdef-123456',
+          },
+          {
+            endCustomerRef: 'XSP1234',
+            priceBandArrowsphereSku: 'ZZZ111',
+            quantity: 12,
+            vendorReferenceId: 'abcdef-123457',
+            buyPrice: 12.37,
+            listPrice: 16.99,
+            group: 'aaaa',
+            parentSubscriptionVendorReferenceId: 'abcdef-111222',
+            parentPartnerRef: 'XSP1111',
+            relations: [{ scope: 'single', partnerRef: 'XSP12093' }],
+          },
+        ],
+      };
+
+      nock(LICENSES_MOCK_URL)
+        .post(
+          '/licenses/reconciliation',
+          (payload as unknown) as RequestBodyMatcher,
+        )
+        .reply(201);
+
+      await client.createReconciliationJob(payload);
 
       expect(nock.isDone()).to.be.true;
     });

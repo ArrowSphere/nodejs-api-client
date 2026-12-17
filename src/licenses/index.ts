@@ -54,4 +54,5 @@ export * from './licensesClient';
 export * from './licensesEventClient';
 export * from './types/bulkArguments';
 export * from './types/pricingRate';
+export * from './types/reconciliation';
 export * from './entities/license/dynamicMappingResult';
