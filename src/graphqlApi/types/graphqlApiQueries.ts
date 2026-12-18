@@ -24,6 +24,7 @@ import {
 } from './entities/program';
 import { QuoteType } from './entities/quote';
 import {
+  GraphqlApiReportHistoryType,
   GraphqlApiReportStatusType,
   GraphqlApiReportType,
 } from './entities/report';
@@ -192,6 +193,7 @@ export enum SelectDataField {
   PROGRAM_LEVEL_OPTION_GROUP = 'programLevelOptionGroup',
   QUOTE = 'quote',
   REPORT = 'report',
+  REPORT_HISTORY = 'reportHistory',
   REPORT_STATUS = 'reportStatus',
   SECURITY_ROLE = 'securityRole',
   SPECIAL_PRICE_RATE = 'specialPriceRate',
@@ -244,6 +246,7 @@ export type SelectAllResponseDataType = {
   [SelectDataField.PROGRAM_LEVEL_OPTION_GROUP]?: ProgramLevelOptionGroupType[];
   [SelectDataField.QUOTE]?: QuoteType[];
   [SelectDataField.REPORT]?: GraphqlApiReportType[];
+  [SelectDataField.REPORT_HISTORY]?: GraphqlApiReportHistoryType[];
   [SelectDataField.REPORT_STATUS]?: GraphqlApiReportStatusType[];
   [SelectDataField.SECURITY_ROLE]?: SecurityRoleType[];
   [SelectDataField.STAFF]?: GraphqlApiStaffType[];
@@ -344,6 +347,7 @@ export type SelectOneResponseDataType = {
   [SelectDataField.PROGRAM_LEVEL_OPTION_GROUP]?: ProgramLevelOptionGroupType;
   [SelectDataField.QUOTE]?: QuoteType;
   [SelectDataField.REPORT]?: GraphqlApiReportType;
+  [SelectDataField.REPORT_HISTORY]?: GraphqlApiReportHistoryType;
   [SelectDataField.REPORT_STATUS]?: GraphqlApiReportStatusType;
   [SelectDataField.SECURITY_ROLE]?: SecurityRoleType;
   [SelectDataField.STAFF]?: GraphqlApiStaffType;

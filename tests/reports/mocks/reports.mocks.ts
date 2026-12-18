@@ -1,5 +1,6 @@
 import {
   DataListReportsType,
+  ReportPlanType,
   ReportReferenceLinkType,
   ReportValidationReferenceType,
 } from '../../../src/reports';
@@ -55,6 +56,23 @@ export const PAYLOAD_VALIDATE: GetData<ReportValidationReferenceType> = {
         reference: 'XSPO123',
         link: '/api/orderSoftware/XSPO1234',
         status: 'In progress',
+      },
+    ],
+  },
+};
+
+export const PAYLOAD_PLAN: GetData<ReportPlanType> = {
+  status: 200,
+  data: {
+    options: [
+      {
+        name:
+          'Volume Rental Agreement - Custom Plan - Total Points - (Inclusive)',
+        sku: 'H-MNLPMT-00-RCUST-25',
+        points: 11000,
+        buyPrice: 0.61,
+        sellPrice: 0.66,
+        currency: 'EUR',
       },
     ],
   },
