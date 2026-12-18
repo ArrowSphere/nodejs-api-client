@@ -56,6 +56,7 @@ import {
 import { QuoteVersion } from './entities/quoteVersion';
 import { Comment } from './entities/comment';
 import {
+  GraphqlApiReportHistoryType,
   GraphqlApiReportItemType,
   GraphqlApiReportStatusType,
   GraphqlApiReportType,
@@ -224,6 +225,8 @@ export type ReportSchema = Merge<
   Schema<GraphqlApiReportType, boolean>,
   MissingFieldsOfReportSchema
 >;
+
+export type ReportHistorySchema = Schema<GraphqlApiReportHistoryType, boolean>;
 
 export type ReportItemSchema = Schema<GraphqlApiReportItemType, boolean>;
 
