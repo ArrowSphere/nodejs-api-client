@@ -3,6 +3,11 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.439.0] - 2026.12.17
+### Added
+- [Reports] Add `getReportPlan` to `ReportsClient`, with entities `ReportPlan` and `ReportPlanOption`
+- [graphql-api] Add `reportHistory` (`GraphqlApiReportHistoryType`, `ReportHistorySchema`) and `softwareProduct` on `GraphqlApiReportItemType`
+
 ## [3.438.1] - 2026.12.15
 ### Fixed
 - [Campaigns] LandingPage category is now `CAMPAIGNLANDINGPAGE` 
