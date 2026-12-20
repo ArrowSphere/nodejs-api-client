@@ -4,6 +4,7 @@ import { expect } from 'chai';
 import {
   PAYLOAD_CREATE,
   PAYLOAD_LIST,
+  PAYLOAD_PLAN,
   PAYLOAD_VALIDATE,
 } from './mocks/reports.mocks';
 import { Axios, AxiosHeaders, AxiosResponse } from 'axios';
@@ -99,6 +100,28 @@ describe('ReportsClient', () => {
       const result = await client.validateReport('XSPR123');
       expect(result).to.be.instanceof(GetResult);
       expect(result.toJSON()).to.eql(PAYLOAD_VALIDATE);
+    });
+  });
+
+  describe('getReportPlan', async () => {
+    it('Should get the report plan', async () => {
+      nock(REPORT_MOCK_URL)
+        .get(REPORT_PATH + '/XSPR123/plan')
+        .reply(200, PAYLOAD_PLAN);
+
+      const result = await client.getReportPlan('XSPR123');
+      expect(result).to.be.instanceof(GetResult);
+      expect(result.toJSON()).to.eql(PAYLOAD_PLAN);
+    });
+
+    it('Should send the optional parameters in the query string', async () => {
+      nock(REPORT_MOCK_URL)
+        .get(REPORT_PATH + '/XSPR123/plan')
+        .query({ foo: 'bar' })
+        .reply(200, PAYLOAD_PLAN);
+
+      const result = await client.getReportPlan('XSPR123', { foo: 'bar' });
+      expect(result.toJSON()).to.eql(PAYLOAD_PLAN);
     });
   });
 });
