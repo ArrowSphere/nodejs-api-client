@@ -3,6 +3,10 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.440.0] - 2026.12.21
+### Added
+- [Licenses] Add `priceBandErpSku` to `ConversionSkuResult` (`getConversionSku` and `getExistingConversionSku`), the ERP SKU of the priceband
+
 ## [3.438.1] - 2026.12.15
 ### Fixed
 - [Campaigns] LandingPage category is now `CAMPAIGNLANDINGPAGE` 
