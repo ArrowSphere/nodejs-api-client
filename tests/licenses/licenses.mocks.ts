@@ -359,6 +359,7 @@ export const CONVERSION_SKU_PAYLOAD: ConversionSkuResultData[] = [
     offerName: 'Office 365 E3',
     minQuantity: 1,
     priceBandArrowsphereSku: 'XSP30064|MS-0A-O365-BUSINESS|XSP30070|XSP174',
+    priceBandErpSku: 'AAA-12345',
     sellPrice: 410.2,
     sku: 'CFQ7TTC0LF8R:0001',
     term: 8640,

@@ -10,6 +10,7 @@ export enum ConversionSkuResultFields {
   COLUMN_MIN_QUANTITY = 'minQuantity',
   COLUMN_OFFER_NAME = 'offerName',
   COLUMN_PRICE_BAND_ARROWSPHERE_SKU = 'priceBandArrowsphereSku',
+  COLUMN_PRICE_BAND_ERP_SKU = 'priceBandErpSku',
   COLUMN_PARTNER_REF = 'partnerRef',
   COLUMN_SEATS = 'seats',
   COLUMN_SELL_PRICE = 'sellPrice',
@@ -30,6 +31,7 @@ export type ConversionSkuResultData = {
   [ConversionSkuResultFields.COLUMN_PARTNER_REF]?: string;
   [ConversionSkuResultFields.COLUMN_MIN_QUANTITY]?: number;
   [ConversionSkuResultFields.COLUMN_PRICE_BAND_ARROWSPHERE_SKU]: string;
+  [ConversionSkuResultFields.COLUMN_PRICE_BAND_ERP_SKU]?: string | null;
   [ConversionSkuResultFields.COLUMN_SEATS]?: number;
   [ConversionSkuResultFields.COLUMN_SELL_PRICE]?: number;
   [ConversionSkuResultFields.COLUMN_SKU]: string;
@@ -48,6 +50,7 @@ export class ConversionSkuResult extends AbstractEntity<ConversionSkuResultData>
   readonly #minQuantity?: number;
   readonly #offerName: string;
   readonly #priceBandArrowsphereSku: string;
+  readonly #priceBandErpSku?: string | null;
   readonly #partnerRef?: string;
   readonly #seats?: number;
   readonly #sellPrice?: number;
@@ -70,6 +73,8 @@ export class ConversionSkuResult extends AbstractEntity<ConversionSkuResultData>
     this.#offerName = data[ConversionSkuResultFields.COLUMN_OFFER_NAME];
     this.#priceBandArrowsphereSku =
       data[ConversionSkuResultFields.COLUMN_PRICE_BAND_ARROWSPHERE_SKU];
+    this.#priceBandErpSku =
+      data[ConversionSkuResultFields.COLUMN_PRICE_BAND_ERP_SKU];
     this.#partnerRef = data[ConversionSkuResultFields.COLUMN_PARTNER_REF];
     this.#seats = data[ConversionSkuResultFields.COLUMN_SEATS];
     this.#sellPrice = data[ConversionSkuResultFields.COLUMN_SELL_PRICE];
@@ -115,6 +120,10 @@ export class ConversionSkuResult extends AbstractEntity<ConversionSkuResultData>
     return this.#priceBandArrowsphereSku;
   }
 
+  public get priceBandErpSku(): string | null | undefined {
+    return this.#priceBandErpSku;
+  }
+
   public get partnerRef(): string | undefined {
     return this.#partnerRef;
   }
@@ -155,6 +164,8 @@ export class ConversionSkuResult extends AbstractEntity<ConversionSkuResultData>
       [ConversionSkuResultFields.COLUMN_OFFER_NAME]: this.offerName,
       [ConversionSkuResultFields.COLUMN_PRICE_BAND_ARROWSPHERE_SKU]: this
         .priceBandArrowsphereSku,
+      [ConversionSkuResultFields.COLUMN_PRICE_BAND_ERP_SKU]: this
+        .priceBandErpSku,
       [ConversionSkuResultFields.COLUMN_PARTNER_REF]: this.partnerRef,
       [ConversionSkuResultFields.COLUMN_SEATS]: this.seats,
       [ConversionSkuResultFields.COLUMN_SELL_PRICE]: this.sellPrice,
