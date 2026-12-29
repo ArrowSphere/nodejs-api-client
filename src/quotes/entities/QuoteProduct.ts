@@ -8,6 +8,10 @@ import {
   QuoteProductAssetsData,
 } from './QuoteProductAssets';
 import {
+  QuoteProductIdentifiers,
+  QuoteProductIdentifiersData,
+} from './QuoteProductIdentifiers';
+import {
   QuoteProductPriceBand,
   QuoteProductPriceBandData,
 } from './QuoteProductPriceBand';
@@ -28,6 +32,7 @@ export enum QuoteProductFields {
   ARROW_SUB_CATEGORIES = 'arrowSubCategories',
   ASSETS = 'assets',
   CLASSIFICATION = 'classification',
+  IDENTIFIERS = 'identifiers',
   IS_ADDON = 'isAddon',
   IS_TRIAL = 'isTrial',
   LICENSE = 'license',
@@ -45,6 +50,7 @@ export type QuoteProductData = {
   [QuoteProductFields.ARROW_SUB_CATEGORIES]: string[];
   [QuoteProductFields.ASSETS]: QuoteProductAssetsData;
   [QuoteProductFields.CLASSIFICATION]: string;
+  [QuoteProductFields.IDENTIFIERS]: QuoteProductIdentifiersData;
   [QuoteProductFields.IS_ADDON]: boolean;
   [QuoteProductFields.IS_TRIAL]: boolean;
   [QuoteProductFields.LICENSE]: ReferenceLinkType;
@@ -62,6 +68,7 @@ export class QuoteProduct extends AbstractEntity<QuoteProductData> {
   readonly #arrowSubCategories: string[];
   readonly #assets: QuoteProductAssets;
   readonly #classification: string;
+  readonly #identifiers: QuoteProductIdentifiers;
   readonly #isAddon: boolean;
   readonly #isTrial: boolean;
   readonly #license: ReferenceLink;
@@ -80,6 +87,9 @@ export class QuoteProduct extends AbstractEntity<QuoteProductData> {
     this.#arrowSubCategories = data[QuoteProductFields.ARROW_SUB_CATEGORIES];
     this.#assets = new QuoteProductAssets(data[QuoteProductFields.ASSETS]);
     this.#classification = data[QuoteProductFields.CLASSIFICATION];
+    this.#identifiers = new QuoteProductIdentifiers(
+      data[QuoteProductFields.IDENTIFIERS],
+    );
     this.#isAddon = data[QuoteProductFields.IS_ADDON];
     this.#isTrial = data[QuoteProductFields.IS_TRIAL];
     this.#license = new ReferenceLink(data[QuoteProductFields.LICENSE]);
@@ -105,6 +115,10 @@ export class QuoteProduct extends AbstractEntity<QuoteProductData> {
 
   get classification(): string {
     return this.#classification;
+  }
+
+  get identifiers(): QuoteProductIdentifiers {
+    return this.#identifiers;
   }
 
   get isAddon(): boolean {
@@ -156,6 +170,7 @@ export class QuoteProduct extends AbstractEntity<QuoteProductData> {
       [QuoteProductFields.ARROW_SUB_CATEGORIES]: this.arrowSubCategories,
       [QuoteProductFields.ASSETS]: this.assets.toJSON(),
       [QuoteProductFields.CLASSIFICATION]: this.classification,
+      [QuoteProductFields.IDENTIFIERS]: this.identifiers.toJSON(),
       [QuoteProductFields.IS_ADDON]: this.isAddon,
       [QuoteProductFields.IS_TRIAL]: this.isTrial,
       [QuoteProductFields.LICENSE]: this.license.toJSON(),
