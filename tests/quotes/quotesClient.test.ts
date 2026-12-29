@@ -9,6 +9,7 @@ import {
   QuoteList,
   QuoteProduct,
   QuoteProductAssets,
+  QuoteProductIdentifiers,
   QuoteProductPriceBand,
   QuoteProductPriceBandArrowsphereIdentifier,
   QuoteProductPriceBandErpIdentifier,
@@ -17,6 +18,7 @@ import {
   QuoteProductPrices,
   QuoteProductProgram,
   QuoteProductVendor,
+  QuoteProductVendorIdentifiers,
   ReferenceLink,
 } from '../../src';
 import { Quote, QuoteData } from '../../src/quotes/entities/Quote';
@@ -60,6 +62,11 @@ describe('QuotesClient', () => {
             'https://websource.myportal.cloud/images/icon/microsoft.png',
         },
         classification: 'SaaS',
+        identifiers: {
+          vendor: {
+            name: 'Microsoft Cloud',
+          },
+        },
         isAddon: false,
         isTrial: false,
         license: {
@@ -140,6 +147,11 @@ describe('QuotesClient', () => {
       expect(product.prices).to.be.instanceOf(QuoteProductPrices);
       expect(product.license).to.be.instanceOf(ReferenceLink);
       expect(product.vendor).to.be.instanceOf(QuoteProductVendor);
+      expect(product.identifiers).to.be.instanceOf(QuoteProductIdentifiers);
+      expect(product.identifiers?.vendor).to.be.instanceOf(
+        QuoteProductVendorIdentifiers,
+      );
+      expect(product.identifiers?.vendor.name).to.equal('Microsoft Cloud');
       expect(product.priceBand).to.be.instanceOf(QuoteProductPriceBand);
       expect(product.priceBand.identifiers).to.be.instanceOf(
         QuoteProductPriceBandIdentifiers,
@@ -193,10 +205,11 @@ describe('QuotesClient', () => {
   });
 
   describe('getQuote with partial product data', (): void => {
-    it('should support a product without program internal name, logos nor price band vendor sku', async () => {
+    it('should support a product without identifiers, program internal name, logos nor price band vendor sku', async () => {
       const productWithoutOptionalData = {
         ...quote.products[0],
         program: { legacyCode: 'microsoft' },
+        identifiers: undefined,
         promotionId: undefined,
         assets: { mainLogoUrl: null, squareLogoUrl: null },
         priceBand: {
@@ -228,6 +241,7 @@ describe('QuotesClient', () => {
       expect(product.prices.termCode).to.equal(8640);
       expect(product.priceBand.identifiers.vendor.sku).to.be.undefined;
       expect(product.promotionId).to.be.undefined;
+      expect(product.identifiers).to.be.undefined;
     });
   });
 
