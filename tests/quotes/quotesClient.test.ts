@@ -9,6 +9,8 @@ import {
   QuoteList,
   QuoteProduct,
   QuoteProductAssets,
+  QuoteProductPreferredCurrency,
+  QuoteProductPreferredCurrencyValues,
   QuoteProductPriceBand,
   QuoteProductPriceBandArrowsphereIdentifier,
   QuoteProductPriceBandErpIdentifier,
@@ -20,6 +22,7 @@ import {
   ReferenceLink,
 } from '../../src';
 import { Quote, QuoteData } from '../../src/quotes/entities/Quote';
+import { ConversionRules } from '../../src/shared/preferredCurrency/conversionRules';
 import { Axios, AxiosHeaders, AxiosResponse } from 'axios';
 import sinon from 'sinon';
 import nock from 'nock';
@@ -85,7 +88,18 @@ describe('QuotesClient', () => {
           currency: 'EUR',
           periodicity: 'per Month',
           periodicityCode: 720,
-          sell: 13.3,
+          preferredCurrency: {
+            conversionRules: {
+              currency: 'USD',
+              exchangeRateDate: '2026-10-28T13:26:54.277Z',
+              exchangeRate: 1.1356841338,
+            },
+            values: {
+              buy: 15.1,
+              sell: 16.24,
+            },
+          },
+          sell: 14.3,
           term: 'twelveMonths',
           termCode: 8640,
         },
@@ -138,6 +152,23 @@ describe('QuotesClient', () => {
       const product = result.data.products[0];
       expect(product).to.be.instanceOf(QuoteProduct);
       expect(product.prices).to.be.instanceOf(QuoteProductPrices);
+      const preferredCurrency = product.prices.preferredCurrency;
+      expect(preferredCurrency).to.be.instanceOf(QuoteProductPreferredCurrency);
+      expect(preferredCurrency?.conversionRules).to.be.instanceOf(
+        ConversionRules,
+      );
+      expect(preferredCurrency?.conversionRules.currency).to.equal('USD');
+      expect(preferredCurrency?.conversionRules.exchangeRate).to.equal(
+        1.1356841338,
+      );
+      expect(preferredCurrency?.conversionRules.exchangeRateDate).to.equal(
+        '2026-10-28T13:26:54.277Z',
+      );
+      expect(preferredCurrency?.values).to.be.instanceOf(
+        QuoteProductPreferredCurrencyValues,
+      );
+      expect(preferredCurrency?.values.buy).to.equal(15.1);
+      expect(preferredCurrency?.values.sell).to.equal(16.24);
       expect(product.license).to.be.instanceOf(ReferenceLink);
       expect(product.vendor).to.be.instanceOf(QuoteProductVendor);
       expect(product.priceBand).to.be.instanceOf(QuoteProductPriceBand);
@@ -228,6 +259,35 @@ describe('QuotesClient', () => {
       expect(product.prices.termCode).to.equal(8640);
       expect(product.priceBand.identifiers.vendor.sku).to.be.undefined;
       expect(product.promotionId).to.be.undefined;
+    });
+  });
+
+  describe('getQuote without preferred currency', (): void => {
+    it('should support product prices without preferred currency', async () => {
+      const product = quote.products[0];
+      const payload = {
+        status: 200,
+        data: {
+          ...quote,
+          products: [
+            {
+              ...product,
+              prices: { ...product.prices, preferredCurrency: undefined },
+            },
+          ],
+        },
+      };
+      const scope = nock(QUOTES_MOCK_URL)
+        .get(`/quotes/${quote.reference}`)
+        .reply(200, payload);
+
+      const result = await client.getQuote(quote.reference);
+      const prices = result.data.products[0].prices;
+
+      expect(scope.isDone()).to.be.true;
+      expect(prices.preferredCurrency).to.be.undefined;
+      expect(prices.toJSON().preferredCurrency).to.be.undefined;
+      expect(prices.currency).to.equal('EUR');
     });
   });
 
