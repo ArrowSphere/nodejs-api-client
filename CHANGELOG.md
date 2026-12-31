@@ -3,6 +3,10 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.439.0] - 2026.12.31
+### Added
+- [Licenses] Add `getRenewalsSummary` to `LicensesClient`, with its payload and response types: the subscriptions ending in the next days, added up per partner or per end customer
+
 ## [3.438.1] - 2026.12.15
 ### Fixed
 - [Campaigns] LandingPage category is now `CAMPAIGNLANDINGPAGE` 

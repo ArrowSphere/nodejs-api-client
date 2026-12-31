@@ -98,6 +98,10 @@ import { DynamicAttributesMappingResult } from './entities/license/dynamicMappin
 import { GetLateRenewableLicensesResult } from './entities/lateRenewalLicense/getLateRenewableLicensesResult';
 import { ExecuteLateRenewPayload } from './entities/lateRenewalLicense/executeLateRenewPayload';
 import {
+  RenewalsSummary,
+  RenewalsSummaryPayload,
+} from './entities/renewals/renewalsSummary';
+import {
   CompanyDataKeywords,
   CompanyFiltersParameters,
   CompanySortParameters,
@@ -957,6 +961,14 @@ export class LicensesClient extends AbstractRestfulClient {
       GetLateRenewableLicensesResult,
       await this.get(parameters),
     );
+  }
+
+  public async getRenewalsSummary(
+    payload: RenewalsSummaryPayload = {},
+  ): Promise<RenewalsSummary> {
+    this.path = '/v2/renewals/summary';
+
+    return this.post(payload);
   }
 
   public async updateLicense(

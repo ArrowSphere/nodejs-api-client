@@ -29,6 +29,7 @@ export * from './entities/license/conversionSkuResult';
 export * from './entities/license/credentialsResult';
 export * from './entities/license/licenseConversionSkuResult';
 export * from './entities/license/licenseFindResult';
+export * from './entities/renewals/renewalsSummary';
 export * from './entities/request/licenseRequest';
 export * from './entities/license/priceFindResult';
 export * from './entities/license/securityFindResult';

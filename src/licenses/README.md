@@ -424,3 +424,31 @@ The `LicensesClient.find()` method returns a `FindResult` object that allows the
 - `getResults()`: returns a `Generator` and yields instances of the `LicenseFindResult` entity
 
 The difference between `getResultsForCurrentPage()` and `getResults()` is that `getResultsForCurrentPage()` only shows the results for the current page, you have to perform a new `find()` passing another `page` to get more licenses. `getResults()` automatically calls the API as many times as needed and yields all the licenses for the search results.
+
+### Renewals summary endpoint
+
+The `LicensesClient.getRenewalsSummary()` method adds up the subscriptions ending in the next 30, 60 or 90 days, per partner (Arrow staff) or per end customer (partner, or Arrow staff asking for one `partner`).
+
+```typescript
+import {
+  PublicApiClient,
+  RenewalsPriceEnum,
+  RenewalsSortByEnum,
+} from '@arrowsphere/api-client'
+
+const client = new PublicApiClient()
+  .setUrl('https://your-url-to-arrowsphere.example.com')
+  .setApiKey('your API key in ArrowSphere')
+  .getLicensesClient()
+
+const summary = await client.getRenewalsSummary({
+  marketplaces: ['FR'],
+  days: 90,
+  price: RenewalsPriceEnum.END_CUSTOMER,
+  sortBy: RenewalsSortByEnum.NOT_RENEWING_VALUE,
+})
+
+console.log(summary.totals.termValue.off, summary.rankingCurrency)
+```
+
+All the fields are optional. `limit` and `page` go in the payload: `setPerPage()` and `setPage()` do not apply to this endpoint.
