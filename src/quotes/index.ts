@@ -3,6 +3,8 @@ export * from './entities/Quote';
 export * from './entities/QuoteLastVersion';
 export * from './entities/QuoteProduct';
 export * from './entities/QuoteProductAssets';
+export * from './entities/QuoteProductPreferredCurrency';
+export * from './entities/preferredCurrency/QuoteProductPreferredCurrencyValues';
 export * from './entities/QuoteProductPriceBand';
 export * from './entities/QuoteProductPriceBandArrowsphereIdentifier';
 export * from './entities/QuoteProductPriceBandErpIdentifier';
